@@ -15,7 +15,7 @@ def mostrar_historial():
     """
     Muestra todas las operaciones realizadas.
     """
-    print("\n📜 Historial de operaciones:")
+    print("\n Historial de operaciones:")
     for item in historial:
         print(item)
 
