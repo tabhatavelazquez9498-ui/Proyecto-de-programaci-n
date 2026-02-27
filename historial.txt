@@ -1,1 +1,39 @@
+# historial.txt
 
+# Lista en memoria que guardaa las operaciones
+historial = []
+
+def agregar_operacion(operacion, resultado):
+    """
+    Guarda una operación en el historial.
+    """
+    entrada = f"{operacion} = {resultado}"
+    historial.append(entrada)
+    guardar_en_archivo(entrada)
+
+def mostrar_historial():
+    """
+    Muestra todas las operaciones realizadas.
+    """
+    print("\n📜 Historial de operaciones:")
+    for item in historial:
+        print(item)
+
+def guardar_en_archivo(entrada):
+    """
+    Guarda la operación en un archivo de texto.
+    """
+    with open("historial.txt", "a", encoding="utf-8") as archivo:
+        archivo.write(entrada + "\n")
+
+def cargar_historial():
+    """
+    Carga el historial desde el archivo de texto al iniciar el programa.
+    """
+    try:
+        with open("historial.txt", "r", encoding="utf-8") as archivo:
+            for linea in archivo:
+                historial.append(linea.strip())
+    except FileNotFoundError:
+        # Si no existe el archivo, se crea vacío
+        open("historial.txt", "w").close()
